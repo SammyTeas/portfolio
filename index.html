@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Tse, book designer</title>
+<meta name="claude:search" content="One-page portfolio of book designer and illustrator Sam Tse. A grid of 46 books, each pictured on the same round wooden table in different light, that can be filtered by publisher; choosing a cover slides in a panel with its credits and inside pages. Also has a short biography and contact details. White page with a menu down the left side, a large text headline whose middle word changes on load, square pictures and a bright yellow contact section.">
+<meta name="description" content="Sam Tse designs and illustrates books: typesetting, layout, covers and illustration. Montreal and Toronto.">
+<link rel="icon" href="favicon.ico">
+<style>
+@font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(fonts/libre-franklin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(fonts/libre-franklin-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:designs-a;src:url(fonts/designs-a.woff2) format("woff2")}
+@font-face{font-family:designs-b;src:url(fonts/designs-b.woff2) format("woff2")}
+@font-face{font-family:designs-c;src:url(fonts/designs-c.woff2) format("woff2")}
+@font-face{font-family:designs-d;src:url(fonts/designs-d.woff2) format("woff2")}
+/* Everything sits on four equal columns: the menu holds the first, the page fills the other three. */
+:root{--ink:#000;--paper:#fff;--soft:#5c5c5c;--tray:#ececec;--yellow:#ebe615;--pad:clamp(14px,1.4vw,24px);--bar:0px;--soft:cubic-bezier(.45,0,.35,1)}
+@media(max-width:800px){:root{--bar:48px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Libre Franklin","Franklin Gothic Book",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,2.6vw,40px)}h3{font-size:20px;font-weight:600;line-height:1.25}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* On wide screens the menu lives in a rail beside the books and About: it starts level with the
+   first row of pictures, sticks to the top as you scroll, and stops short of the yellow section. */
+.work{position:relative;display:flow-root}
+.rail{position:absolute;inset:0 auto 28px 0;width:25%;z-index:5;pointer-events:none}
+nav{position:sticky;top:0;z-index:5;pointer-events:auto;background:var(--paper);max-height:100vh;overflow-y:auto;padding:calc(var(--pad) - 13px) var(--pad) var(--pad);transition:transform .48s var(--soft),visibility .48s}
+nav.away{transform:translateX(-100%);visibility:hidden}
+nav a{display:flex;align-items:center;width:max-content;min-height:40px;font-size:20px;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+nav a:focus-visible,.filters button:focus-visible{outline-offset:-2px}
+.filters{margin:0 0 14px;display:flex;flex-direction:column;align-items:flex-start}
+.filters button{min-height:34px;color:var(--soft);line-height:1.3}
+.filters button:hover{color:var(--ink)}
+.filters [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+@media(max-width:800px){
+  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 var(--pad)}
+  nav.away{transform:none;visibility:visible}
+  nav a{height:var(--bar);font-size:16px}
+  .filters{flex-flow:row wrap;column-gap:20px;margin:0 var(--pad) 20px}.filters button{min-height:44px}
+}
+</style>
+<nav aria-label="Main">
+  <a href="#books">Books</a>
+  <div class="filters" role="group" aria-label="Show books by publisher"></div>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+<style>
+.hero{padding:var(--pad) 0 clamp(40px,5vw,80px);row-gap:clamp(24px,3vw,48px)}
+.hero>*{grid-column:2/-1;padding-inline:var(--pad)}
+h1{font-size:clamp(44px,7.7vw,154px);line-height:.98;letter-spacing:-.04em;margin-left:-.04em;white-space:nowrap}
+/* The word in the middle acts out each job. The strut keeps the line steady while it is empty. */
+.verb{display:inline-block;position:relative}
+.verb::before{content:"\200b"}
+.verb i{font-style:normal}
+.fill{color:transparent;-webkit-background-clip:text;background-clip:text;padding:0 .1em .2em 0;margin-right:-.1em;background-image:linear-gradient(125deg,#000 40%,#d6d6d6 40.1%);background-size:400% 100%}
+.verb b{display:inline-block;font-weight:inherit;line-height:0;letter-spacing:.015em;font-synthesis:none;transition:transform .52s var(--soft)}
+.verb u{display:inline-block;text-decoration:none}
+.roll{white-space:nowrap;clip-path:inset(-.44em -.3em -.63em)}
+.caret{display:inline-block;width:.05em;height:.8em;margin-inline:.01em -.06em;vertical-align:-.08em;background:#000}
+.hero p{font-size:clamp(18px,1.45vw,21px);max-width:calc(46ch + 2*var(--pad))}
+@media(max-width:800px){.hero>*{grid-column:1/-1}h1{font-size:8.6vw}}
+@media(max-width:600px){h1{font-size:18vw;line-height:.95}h1>span>span{display:block}}
+</style>
+<header class="hero grid">
+  <h1><span class="hush">Sam makes books</span><span aria-hidden="true"><span>Sam</span> <span class="verb"><i>makes</i></span> <span>books</span></span></h1>
+  <script>
+  // Every movement on the page shares this curve: a gentle start and a gentle stop.
+  const SOFT = 'cubic-bezier(.45,0,.35,1)';
+  // The same idea for things that happen in turn: start times bunch up slightly in the middle.
+  const inTurn = (i, n, total) => { const t = i / (n - 1); return total * (.45 * t + .55 * t * t * (3 - 2 * t)); };
+  // On load the headline acts out each job, then settles on "makes".
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const box = document.querySelector('.verb'), wait = ms => new Promise(r => setTimeout(r, ms)), hold = 650;
+    const stacked = () => getComputedStyle(box).display === 'block';
+    const put = (html, cls = '') => { box.innerHTML = `<i class="${cls}">${html}</i>`; return box.firstChild; };
+    // Slide "books" along when the word in front of it changes width.
+    const slide = (from, to, ms) => { if (!stacked()) box.animate([{ width: from + 'px' }, { width: to + 'px' }], { duration: ms, easing: SOFT }); };
+
+    // Illustrates: grey letters filled in from the left behind a slanted edge.
+    const paint = (el, from, to, ms) => el.animate([{ backgroundPosition: from + '% 0' }, { backgroundPosition: to + '% 0' }], { duration: ms, easing: SOFT, fill: 'both' }).finished;
+    async function illustrates() {
+      const el = put('illustrates', 'fill');
+      el.style.backgroundPosition = '62% 0';
+      await document.fonts.ready; await wait(350);
+      await paint(el, 62, 12, 1300);
+      await wait(hold);
+      await el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: SOFT, fill: 'both' }).finished;
+    }
+
+    // Designs: letters pop up out of order in mixed typefaces, glide into place, then roll one by one into the headline's own.
+    const faces = [['designs-a', 1], ['designs-b', 1.05], ['designs-c', .8], ['designs-d', .82]];
+    async function designs(before) {
+      await Promise.all(faces.map(([f]) => document.fonts.load(`1em ${f}`, 'designs').catch(() => {})));
+      const n = 7, el = put([...'designs'].map(c => `<b>${c}</b>`).join('')), b = [...el.children];
+      // Each step: the order the letters stand in, and which typeface each one wears.
+      const steps = [
+        [[3, 0, 5, 2, 6, 1, 4], [0, 1, 2, 3, 0, 1, 2]],
+        [[0, 1, 2, 3, 4, 5, 6], [2, 0, 3, 1, 0, 3, 1]],
+      ];
+      let last = before;
+      const pose = ([order, wear]) => {
+        b.forEach((x, i) => { const [f, k] = faces[wear[i]]; x.style.fontFamily = f; x.style.fontSize = k + 'em'; x.style.fontWeight = 400; });
+        const w = b.map(x => x.getBoundingClientRect().width), home = [], at = [];
+        w.reduce((x, v, i) => (home[i] = x, x + v), 0);
+        const total = order.reduce((x, i) => (at[i] = x, x + w[i]), 0);
+        b.forEach((x, i) => { x.style.transform = `translateX(${at[i] - home[i]}px)`; });
+        slide(last, total, 520); last = total;
+      };
+      b.forEach(x => { x.style.transition = 'none'; });
+      pose(steps[0]);
+      await Promise.all(steps[0][0].map((i, k) => b[i].animate([{ scale: 0, translate: '0 .5em', easing: SOFT }, { scale: 1.1, translate: '0 -.05em', offset: .65, easing: SOFT }, { scale: 1, translate: '0 0' }], { duration: 420, delay: inTurn(k, n, 430), fill: 'backwards' }).finished));
+      b.forEach(x => { x.style.transition = ''; });
+      for (const s of steps.slice(1)) { await wait(300); pose(s); await wait(520); }
+      // Hold on the mixed letters, then roll each one up and out as its plain twin rolls in from below.
+      await wait(550);
+      const spacing = getComputedStyle(box).letterSpacing, turn = { duration: 440, easing: SOFT, fill: 'both' };
+      await Promise.all(b.map(async (x, i) => {
+        await wait(inTurn(i, n, 780));
+        const wide = x.getBoundingClientRect().width, out = document.createElement('u'), into = document.createElement('u');
+        out.textContent = into.textContent = x.textContent;
+        out.style.cssText = x.style.cssText; out.style.transform = '';
+        into.style.letterSpacing = spacing;
+        x.style.cssText = 'transition:none';
+        x.replaceChildren(into);
+        const next = into.getBoundingClientRect().width;
+        x.append(out); into.style.width = 0; x.classList.add('roll');
+        x.animate([{ width: wide + 'px' }, { width: next + 'px' }], turn);
+        out.animate([{ transform: 'none' }, { transform: `translateY(-${1.3 / (parseFloat(out.style.fontSize) || 1)}em)` }], turn);
+        await into.animate([{ transform: 'translateY(1.3em)' }, { transform: 'none' }], turn).finished;
+      }));
+      put('designs');
+      await wait(350);
+    }
+
+    // Typesets: a caret deletes the last word, then types this one a letter at a time.
+    async function typesets() {
+      const el = put('<span>designs</span><span class="caret"></span>'), text = el.firstChild;
+      await wait(180);
+      for (let i = 0; i < 7; i++) { text.textContent = text.textContent.slice(0, -1); await wait(inTurn(i + 1, 8, 340) - inTurn(i, 8, 340)); }
+      await wait(220);
+      for (let i = 0; i < 8; i++) { text.textContent += 'typesets'[i]; await wait(inTurn(i + 1, 9, 1000) - inTurn(i, 9, 1000)); }
+      el.lastChild.animate([{ opacity: 1 }, { opacity: 0, offset: .45 }, { opacity: 0, offset: .55 }, { opacity: 1 }].map(k => ({ ...k, easing: SOFT })), { duration: 500, iterations: 2 });
+      await wait(1000);
+      await el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: SOFT, fill: 'both' }).finished;
+    }
+
+    // Makes: a plain fade.
+    function makes() {
+      const from = box.offsetWidth, el = put('makes');
+      slide(from, el.offsetWidth, 560);
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 750, delay: 120, easing: SOFT, fill: 'backwards' });
+    }
+    illustrates().then(() => designs(box.offsetWidth)).then(typesets).then(makes).catch(() => put('makes'));
+  }
+  </script>
+  <p>For Annick Press, Inhabit Media, Poniard Press, HarperCollins Canada, Drawn &amp; Quarterly and Firefly Books.</p>
+</header>
+
+<style>
+#books{padding-top:var(--pad)}
+.hush{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.shelf{grid-column:2/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+.book[hidden]{display:none}
+.book{padding-inline:var(--pad);scroll-margin-top:calc(var(--bar) + 16px)}
+.book button{display:block;width:100%}
+.book img{aspect-ratio:1;object-fit:cover;background:#b98d5c}
+.book .cap{display:block;padding-top:10px;font-size:15px;line-height:1.35}
+.book b{display:block;font-weight:600}
+.book .cap span{color:var(--soft)}
+.book button:hover b,.book [aria-expanded=true] b{text-decoration:underline;text-underline-offset:.18em}
+/* Opening a book moves the grid one column left; the panel takes the two on the right. */
+.has-panel .shelf{grid-column:1/span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
+.book [aria-expanded=true] img{outline:4px solid #000}
+.panel{grid-column:3/-1;align-self:start;position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain;background:var(--tray);z-index:4}
+.panel .top{padding:var(--pad) var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px}
+.panel h3{font-size:clamp(24px,2vw,30px);line-height:1.1;letter-spacing:-.02em}.panel h3+p{margin-top:6px}
+.panel .top button{align-self:start;display:grid;place-items:center;width:44px;height:44px;margin:-10px -12px 0 0}
+.panel .top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5}.panel .top button:hover svg{stroke-width:3.5}
+.panel dl{grid-column:1/-1;font-size:15px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px}.panel dt{color:var(--soft)}
+/* No image is taller than 80% of the window. */
+.pages{--tall:80vh;padding:var(--pad);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pad)}
+/* With several images, the first is shorter still, so the next one always shows below it. */
+.pages.many figure:first-child{--tall:min(80vh,max(240px,calc(100vh - var(--bar) - 330px)))}
+.more{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;padding-inline:var(--pad);background:#000;color:#fff;font-weight:600}
+.more[data-end]{visibility:hidden}
+.more svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5}
+.more:hover span{text-decoration:underline;text-underline-offset:.18em}
+.more:focus-visible{outline-color:#fff;outline-offset:-7px;box-shadow:none}
+.pages figure{max-width:100%}.pages img{background:#ddd}
+.pages figcaption{padding-top:8px;font-size:15px;max-width:60ch}
+@media(max-width:800px){
+  #books{display:block}
+  .shelf{row-gap:24px}.book .cap{font-size:14px}
+  .has-panel .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel{position:fixed;right:0;left:0}html.locked{overflow:hidden}
+}
+@media(max-width:600px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.has-panel .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="work">
+<div class="rail"></div>
+<section id="books" class="grid">
+  <h2 class="hush">Books</h2>
+  <ul class="shelf"></ul>
+</section>
+
+<style>
+#about{padding-top:var(--pad);margin-block:clamp(56px,7vw,104px)}
+#about figure{grid-column:2;padding-inline:var(--pad)}
+#about figure img{image-rendering:pixelated}
+.bio{grid-column:3/-1;padding-inline:var(--pad)}
+.bio p{margin-top:20px;font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:58ch}
+@media(max-width:800px){#about{display:block}#about figure{max-width:348px;margin-bottom:28px}}
+</style>
+<section id="about" class="grid">
+  <figure><img src="img/sam.png" width="600" height="600" loading="lazy" alt="Pixel art portrait of Sam: dark tousled hair and a white shirt on a pink background"></figure>
+  <div class="bio">
+    <h2>Hello, I’m Sam</h2>
+    <p>I am a graphic designer and illustrator specializing in print design: typesetting, book layout, book covers, bookmarks, posters and catalogues are all things I’m very comfortable with.</p>
+    <p>All design is storytelling. Each project has its own unique story, and the role of the designer is to communicate this story in a memorable and impactful way. It’s about instilling a feeling or an idea that would otherwise be forgotten.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<style>
+footer{background:var(--yellow);padding-block:clamp(28px,4vw,56px);row-gap:36px;align-items:start}
+footer .say,footer .links ul,footer .links img{padding-inline:var(--pad)}
+footer .links{display:contents}
+footer .say{grid-column:2}
+footer .say p{margin-top:16px;max-width:44ch}
+.mail{display:inline-block;margin-top:20px;font-size:clamp(23px,2.05vw,40px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+footer li a{display:inline-flex;align-items:center;min-height:36px}
+footer img{mix-blend-mode:multiply}
+@media(max-width:1150px){footer .say{grid-column:2/span 2}footer .links{display:block;grid-column:4}footer img{margin-top:16px}.mail{font-size:28px}}
+@media(max-width:800px){footer.grid{display:block}footer .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;margin-top:20px}footer img{margin:0}footer li a{min-height:44px}}
+@media(max-width:360px){.mail{font-size:22px}}
+</style>
+<footer id="contact" class="grid">
+  <div class="say">
+    <h2>Contact</h2>
+    <p>I split my time between Montreal and Toronto. If you’re in town and would like to have coffee, feel free to say hello.</p>
+    <a class="mail" href="mailto:hello@sammyteas.ca">hello@sammyteas.ca</a>
+  </div>
+  <div class="links"><ul>
+    <li><a href="tel:+14372546135">437-254-6135</a></li>
+    <li><a href="mailto:sam.tse@live.com">sam.tse@live.com</a></li>
+    <li><a href="https://www.instagram.com/sammyteas/">Instagram</a></li>
+  </ul>
+  <img src="img/hare.jpg" width="360" height="220" loading="lazy" alt=""></div>
+</footer>
+
+<script src="books.js"></script>
+<script>
+{
+  const shelf = document.querySelector('.shelf'), filters = document.querySelector('.filters');
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let openId = null, panel = null;
+
+  shelf.innerHTML = BOOKS.map((b, i) => `<li class="book" id="${b.id}" data-pub="${esc(b.publisher)}">
+    <button aria-expanded="false"><img src="${b.photo}" width="720" height="720" ${i > 5 ? 'loading="lazy"' : ''} alt="">
+    <span class="cap"><b>${esc(b.title)}</b><span>${esc(b.by)}</span></span></button></li>`).join('');
+
+  const pubs = [...new Set(BOOKS.map(b => b.publisher))];
+  filters.innerHTML = ['All', ...pubs].map((p, i) => `<button aria-pressed="${!i}" data-pub="${i ? esc(p) : ''}">${esc(p)} (${i ? BOOKS.filter(b => b.publisher === p).length : BOOKS.length})</button>`).join('');
+
+  const item = id => document.getElementById(id);
+  const setHash = h => { try { history.replaceState(null, '', h || location.pathname + location.search); } catch {} };
+
+  const books = document.querySelector('#books'), nav = document.querySelector('nav'), phone = matchMedia('(max-width:800px)');
+  const ease = { duration: 480, easing: SOFT };
+  const onScreen = r => r.bottom > 0 && r.top < innerHeight;
+
+  // Change the layout, hold one book still on screen, then glide the rest from old place to new.
+  function reflow(anchor, change, animate) {
+    const lis = [...shelf.children].filter(x => !x.hidden), was = lis.map(x => x.getBoundingClientRect());
+    const y = anchor.getBoundingClientRect().top;
+    change();
+    scrollBy({ top: anchor.getBoundingClientRect().top - y, behavior: 'instant' });
+    // Bring the panel fully into view when the book is near the top or bottom of the grid.
+    if (panel && !phone.matches) scrollBy({ top: panel.getBoundingClientRect().top, behavior: 'instant' });
+    if (!animate || calm.matches) return;
+    lis.forEach((li, i) => {
+      const now = li.getBoundingClientRect(), dx = was[i].left - now.left, dy = was[i].top - now.top;
+      if ((dx || dy) && (onScreen(was[i]) || onScreen(now))) li.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], ease);
+    });
+  }
+  // The open panel pushes the menu off the left edge. It comes back once the books have scrolled past.
+  function menu() { nav.classList.toggle('away', !!panel && books.getBoundingClientRect().bottom > innerHeight * .2); }
+  // On a phone the menu is a single row at the top of the page, and the publishers sit above the books.
+  function fit() {
+    if (phone.matches) { document.body.prepend(nav); shelf.before(filters); }
+    else { document.querySelector('.rail').append(nav); nav.firstElementChild.after(filters); }
+    document.documentElement.classList.toggle('locked', !!panel && phone.matches);
+    menu();
+  }
+  // Images still mostly out of view below the black bar at the foot of the panel.
+  function below() {
+    const foot = panel.getBoundingClientRect().bottom - 52;
+    return [...panel.querySelectorAll('figure')].filter(f => { const q = f.getBoundingClientRect(); return q.top + q.height * .5 > foot; });
+  }
+  function count() {
+    const more = panel?.querySelector('.more');
+    if (!more) return;
+    const n = below().length;
+    more.toggleAttribute('data-end', !n);
+    if (n) more.firstChild.textContent = n === 1 ? '1 more image' : `${n} more images`;
+  }
+  function close(focus, animate = true) {
+    if (!panel) return;
+    const old = panel, li = item(openId), btn = li.querySelector('button'), box = old.getBoundingClientRect();
+    const anchor = onScreen(li.getBoundingClientRect()) ? li : [...shelf.children].find(x => !x.hidden && onScreen(x.getBoundingClientRect())) || li;
+    panel = null; openId = null;
+    reflow(anchor, () => {
+      books.classList.remove('has-panel'); document.documentElement.classList.remove('locked');
+      Object.assign(old.style, { position: 'fixed', top: box.top + 'px', left: box.left + 'px', width: box.width + 'px', height: box.height + 'px' });
+    }, animate);
+    menu(); old.inert = true;
+    if (animate && !calm.matches) old.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], { ...ease, fill: 'forwards' }).finished.then(() => old.remove());
+    else old.remove();
+    btn.setAttribute('aria-expanded', 'false'); setHash('');
+    if (focus) btn.focus({ preventScroll: true });
+  }
+  function open(id, animate = true) {
+    const b = BOOKS.find(x => x.id === id), first = !panel;
+    if (openId) item(openId).querySelector('button').setAttribute('aria-expanded', 'false');
+    openId = id;
+    item(id).querySelector('button').setAttribute('aria-expanded', 'true');
+    const make = () => {
+      if (first) {
+        panel = document.createElement('aside');
+        panel.className = 'panel';
+        // A click anywhere closes the panel, except on the "more images" bar.
+        panel.addEventListener('click', e => {
+          if (!e.target.closest('.more')) return close(true);
+          const next = below()[0];
+          if (next) panel.scrollBy({ top: next.getBoundingClientRect().top - panel.getBoundingClientRect().top - 16, behavior: calm.matches ? 'auto' : 'smooth' });
+        });
+        panel.addEventListener('scroll', count, { passive: true });
+        books.append(panel); books.classList.add('has-panel'); document.documentElement.classList.toggle('locked', phone.matches);
+      }
+      panel.setAttribute('aria-label', b.title);
+      panel.innerHTML = `<div class="top"><div><h3>${esc(b.title)}</h3><p>${esc(b.by)}</p></div><button aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+        <dl><dt>Publisher</dt><dd>${esc(b.publisher)}</dd>${b.credits.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+        <div class="pages${b.inside.length > 1 ? ' many' : ''}">${b.inside.map(([src, w, h, cap], i) =>
+          `<figure style="width:min(${Math.max(w, 460)}px,calc(var(--tall)*${(w / h).toFixed(4)}))"><img src="${src}" width="${w}" height="${h}" alt="${esc(b.title)}, image ${i + 1} of ${b.inside.length}">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>
+        ${b.inside.length > 1 ? '<button class="more"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></button>' : ''}`;
+      panel.scrollTop = 0; count();
+    };
+    if (first) {
+      reflow(item(id), make, animate);
+      if (animate && !calm.matches) panel.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], ease);
+    } else make();
+    menu(); setHash('#' + id);
+    panel.querySelector('button').focus({ preventScroll: true });
+  }
+  function filter(p) {
+    close(false, false);
+    for (const x of filters.children) x.setAttribute('aria-pressed', x.dataset.pub === p);
+    for (const li of shelf.children) li.hidden = !!p && li.dataset.pub !== p;
+  }
+  // Choosing a publisher from further down the page brings you back to the books.
+  function pick(p) {
+    filter(p);
+    const q = books.getBoundingClientRect();
+    if (!phone.matches && (q.top < 0 || q.top > innerHeight * .6)) books.scrollIntoView();
+  }
+  function show(id) {
+    if (!BOOKS.some(b => b.id === id)) return;
+    if (item(id).hidden) filter('');
+    open(id, false);
+    if (!phone.matches) item(id).scrollIntoView({ behavior: 'instant' });
+  }
+
+  shelf.addEventListener('click', e => {
+    const li = e.target.closest('.book');
+    if (!li) return;
+    if (li.id === openId) return close(true);
+    open(li.id);
+  });
+  filters.addEventListener('click', e => { const t = e.target.closest('button'); if (t) pick(t.dataset.pub); });
+  // On a phone the panel covers the page, so a menu tap closes it before jumping.
+  nav.addEventListener('click', () => { if (phone.matches) close(false, false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
+  addEventListener('resize', count);
+  addEventListener('scroll', menu, { passive: true });
+  phone.addEventListener('change', fit); fit();
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  if (location.hash) show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
