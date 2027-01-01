@@ -112,7 +112,7 @@ h1{font-size:clamp(44px,7.7vw,154px);line-height:.98;letter-spacing:-.04em;margi
       const n = 7, el = put([...'designs'].map(c => `<b>${c}</b>`).join('')), b = [...el.children];
       // Each step: the order the letters stand in, and which typeface each one wears.
       const steps = [
-        [[3, 0, 5, 2, 6, 1, 4], [0, 1, 2, 3, 0, 1, 2]],
+        [[3, 0, 5, 2, 6, 1, 4], [2, 0, 3, 1, 0, 3, 1]],
         [[0, 1, 2, 3, 4, 5, 6], [2, 0, 3, 1, 0, 3, 1]],
       ];
       let last = before;
@@ -354,13 +354,20 @@ footer img{mix-blend-mode:multiply}
           if (next) panel.scrollBy({ top: next.getBoundingClientRect().top - panel.getBoundingClientRect().top - 16, behavior: calm.matches ? 'auto' : 'smooth' });
         });
         panel.addEventListener('scroll', count, { passive: true });
+        // Size each image from the file itself, so a replaced picture needs no new numbers in books.js.
+        panel.addEventListener('load', e => {
+          const i = e.target, f = i.closest('figure');
+          if (f) { f.style.width = `min(${Math.max(i.naturalWidth, 460)}px,calc(var(--tall)*${(i.naturalWidth / i.naturalHeight).toFixed(4)}))`; count(); }
+        }, true);
+        // An image whose file has been deleted drops out instead of leaving a gap.
+        panel.addEventListener('error', e => { e.target.closest('figure')?.remove(); count(); }, true);
         books.append(panel); books.classList.add('has-panel'); document.documentElement.classList.toggle('locked', phone.matches);
       }
       panel.setAttribute('aria-label', b.title);
       panel.innerHTML = `<div class="top"><div><h3>${esc(b.title)}</h3><p>${esc(b.by)}</p></div><button aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
         <dl><dt>Publisher</dt><dd>${esc(b.publisher)}</dd>${b.credits.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
         <div class="pages${b.inside.length > 1 ? ' many' : ''}">${b.inside.map(([src, w, h, cap], i) =>
-          `<figure style="width:min(${Math.max(w, 460)}px,calc(var(--tall)*${(w / h).toFixed(4)}))"><img src="${src}" width="${w}" height="${h}" alt="${esc(b.title)}, image ${i + 1} of ${b.inside.length}">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>
+          `<figure style="width:min(${Math.max(w, 460)}px,calc(var(--tall)*${(w / h).toFixed(4)}))"><img src="${src}" width="${w}" height="${h}" ${i > 1 ? 'loading="lazy"' : ''} alt="${esc(b.title)}, image ${i + 1} of ${b.inside.length}">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`).join('')}</div>
         ${b.inside.length > 1 ? '<button class="more"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></button>' : ''}`;
       panel.scrollTop = 0; count();
     };
